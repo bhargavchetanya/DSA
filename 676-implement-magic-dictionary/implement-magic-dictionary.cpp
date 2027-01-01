@@ -57,7 +57,7 @@ public:
                 for(int j=0;j<current.length();j++){
                     if(!temp->check(current[j])){
                         ok=false;
-                        continue;
+                        break;
                     }
                     temp=temp->nextnode(current[j]);
                 }
