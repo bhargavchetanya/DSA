@@ -1,8 +1,8 @@
 class Node{
-    public:
     Node* links[26];
     bool flag=false;
 
+    public:
     Node* find(char word){
         return links[word -'a'];
     }
@@ -15,11 +15,15 @@ class Node{
     Node* nextnode(char word){
         return links[word-'a'];
     }
+    bool getflag(){
+        return flag;
+    }
 };
 
 class Trie {
-public:
+private:
     Node* root;
+public:
     Trie() {
         root=new Node();
     }
@@ -41,7 +45,7 @@ public:
             if(!node->find(word[i]))return false;
             node=node->nextnode(word[i]);
         }
-        return node->flag;
+        return node->getflag();
     }
     
     bool startsWith(string prefix) {
