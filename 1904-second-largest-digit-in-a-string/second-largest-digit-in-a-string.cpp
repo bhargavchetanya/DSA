@@ -9,13 +9,19 @@ public:
                 digits.push_back(s[i]-'0');
             }
         }
-        n=digits.size()-2;
-        sort(digits.begin(),digits.end());
-        if(digits.size()<=1)return -1;
-        while(n>=0&&digits[n]==digits[n+1]){
-            n--;
+        int largest=INT_MIN;
+        int second=INT_MIN;
+        n=digits.size();
+        for(int i=0;i<n;i++){
+            if(digits[i]>largest){
+                second=largest;
+                largest=digits[i];
+            }
+            else if(digits[i]>second&&digits[i]<largest){
+                second=digits[i];
+            }
         }
-        if(n==-1)return -1;
-        return digits[n];
+        if(second==INT_MIN)return -1;
+        return second;
     }
 };
